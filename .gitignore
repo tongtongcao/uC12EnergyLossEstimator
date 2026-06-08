@@ -1,0 +1,9 @@
+__pycache__
+state_energyloss_small.csv
+state_energyloss.csv
+lightning_logs
+.idea
+target
+outputs
+
+
