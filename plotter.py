@@ -18,10 +18,6 @@ plt.rcParams.update({
 
 
 class Plotter:
-    """
-    Utility class for plotting training losses, prediction probabilities,
-    and classification metrics (TPR/TNR, Precision/Recall/F1) versus thresholds.
-    """
     def __init__(self, print_dir='', end_name=''):
         """
         Parameters
@@ -77,11 +73,6 @@ class Plotter:
         preds = preds.detach().cpu().numpy()
         targets = targets.detach().cpu().numpy()
 
-        #min_v = min(targets.min(), preds.min())
-        #max_v = max(targets.max(), preds.max())
-
-        #xmin, xmax = 0, 4
-        #ymin, ymax = 0, 4
         xmin, xmax = -0.5, 1.5
         ymin, ymax = -0.5, 1.5
 
@@ -241,7 +232,7 @@ class Plotter:
         print("mean: ", mean)
         print("std: ", std)
 
-        #plt.axvline(mean, color="r", linestyle="--")
+        # plt.axvline(mean, color="r", linestyle="--")
         # plt.axvline(mean - std, color="g", linestyle="--")
         # plt.axvline(mean + std, color="g", linestyle="--", label=f"±1σ")
 

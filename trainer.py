@@ -4,10 +4,13 @@ import torch.nn.functional as F
 import pytorch_lightning as pl
 from pytorch_lightning.callbacks import Callback
 
+"""
+MLP for predicting particle energy loss with Gaussian NLL loss
+"""
 class EnergyLossMLP(pl.LightningModule):
     def __init__(
         self,
-        input_dim=9,
+        input_dim=5,
         num_particleTypes=2,
         particle_emb_dim=4,
         hidden_dim=64,
@@ -15,23 +18,6 @@ class EnergyLossMLP(pl.LightningModule):
         lr=1e-3,
         dropout=0.1,
     ):
-        """
-        MLP for predicting particle energy loss (deltaE).
-
-        Continuous features
-        -------------------
-            x, y,
-            p, tx, ty,
-
-        Particle type
-        -------------
-            integer ID
-
-        Output
-        ------
-            deltaE > 0
-        """
-
         super().__init__()
 
         self.save_hyperparameters()
